@@ -1,8 +1,8 @@
 {
   "version": "2026.11.29.7",
-  "buildId": "29d306cc1b4e",
-  "dllSha256": "db0fc6eeb840a793c83a1209317b3e4b813ce50a3c10ab811b1ca0ffce227326",
+  "buildId": "b51b43c2f102",
+  "dllSha256": "1262dc61e46de0df07da9b2a87bb12582ec79b8ecf0a7ce199f000333279db50",
   "injectorSha256": "4e3ca17ced5cb64696eafcdd1c5f645ba0a094b29ddb2c525e37727bb649e629",
-  "decompilerSha256": "9a563c07096e819685dc95054fbe0a68b54add73c8ac7ee0b57fa9e9fb7949f5",
+  "decompilerSha256": "70d4d7f9bb1e47824d121c37482329566460c9026e49c9a3928f7b5b0c633520",
   "injectorVersion": "2026.11.29.2"
 }

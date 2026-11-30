@@ -1,40 +1,40 @@
 {
-  "sourceCommit": "ee05a7997cf8dd55877b89d6eb9348b775a89100",
+  "sourceCommit": "5a7d280fbfbfc120c030a2406d6025669860ef7f",
   "sourceRepository": "https://github.com/PhoenixExec/Phoenix",
-  "builtAtUtc": "2026-11-29T19:33:59.9478246Z",
+  "builtAtUtc": "2026-11-30T18:20:10.4998975Z",
   "configuration": "Release|x64",
   "version": "2026.11.29.7",
-  "buildId": "29d306cc1b4e",
+  "buildId": "b51b43c2f102",
   "injectorVersion": "2026.11.29.2",
   "installer": {
-    "bytes": 82144210,
-    "file": "phoenix-setup.exe",
-    "sha256": "25126eeb2b454caf5f1fbce04943eaa0e472b67b445bd15293c692b9f267e977"
+    "bytes": 82109941,
+    "sha256": "6726345d45023490b350cab9a4c29d932f66f8f1e41bf4fd11d0d585c035971e",
+    "file": "phoenix-setup.exe"
   },
   "payload": {
     "phoenix.dll": {
-      "bytes": 4897280,
-      "sha256": "db0fc6eeb840a793c83a1209317b3e4b813ce50a3c10ab811b1ca0ffce227326"
+      "sha256": "1262dc61e46de0df07da9b2a87bb12582ec79b8ecf0a7ce199f000333279db50",
+      "bytes": 4968960
     },
     "injector.exe": {
-      "bytes": 73216,
-      "sha256": "4e3ca17ced5cb64696eafcdd1c5f645ba0a094b29ddb2c525e37727bb649e629"
+      "sha256": "4e3ca17ced5cb64696eafcdd1c5f645ba0a094b29ddb2c525e37727bb649e629",
+      "bytes": 73216
     },
     "phoenix-frontend.exe": {
-      "bytes": 1414602,
-      "sha256": "37ad03300a83d8572ef54f707745cbbe1269c69bd96376bcb0f2d97119cee424"
+      "sha256": "9e8d77cacb7d438737537c6d7920bc8675c589816130df31ef8d6d3a43c80d0f",
+      "bytes": 1459663
     },
     "WebView2Loader.dll": {
-      "bytes": 165440,
-      "sha256": "e2004ecd9ddebd1bb7edfff5fa62781fe037eca4282c2be3483dc6f78779899c"
+      "sha256": "e2004ecd9ddebd1bb7edfff5fa62781fe037eca4282c2be3483dc6f78779899c",
+      "bytes": 165440
     },
     "ui.zip": {
-      "bytes": 3250384,
-      "sha256": "739ae1789b82ca5aa983b622db3623ac380fa4d4cbcd0821c97f87d722e8bee8"
+      "sha256": "4bf85e1f60cd8d5ad6906507590647e0214097b305b02d834c4d151c85f2437d",
+      "bytes": 3250384
     },
     "Decompiler.exe": {
-      "bytes": 11641856,
-      "sha256": "9a563c07096e819685dc95054fbe0a68b54add73c8ac7ee0b57fa9e9fb7949f5"
+      "sha256": "70d4d7f9bb1e47824d121c37482329566460c9026e49c9a3928f7b5b0c633520",
+      "bytes": 11642368
     }
   },
   "verification": "Package contents, release identity, installer integrity and rollback, shutdown fixtures, stack frame selection, stack compiler compatibility, preserved injector and build cache checks passed. Live attachment and sUNC were not tested.",
