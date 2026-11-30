@@ -34,6 +34,9 @@ The `demo/` directory runs the current frontend as a browser preview with a samp
 
 ## Installer updates
 
+Agents must read [AGENTS.md](AGENTS.md) before publishing. It contains the required
+preflight, exact commands, and live verification steps.
+
 The installer is a GitHub Release asset, not a tracked website file. All download
 buttons point to the `phoenix-setup.exe` asset on the mutable `latest` release.
 Only the current installer is retained there. GitHub may temporarily cache a
@@ -57,4 +60,7 @@ uploading or writing files. Replacing an asset briefly interrupts downloads.
 Do not use `git add -f` to add an installer, commit build output, create versioned
 installer assets, or restore the old repository history. The old source-side
 `sync-site-release.ps1` copied installers into the checkout; use this publisher
-instead. Re-clone after repository recreation rather than pushing an old clone.
+instead. The source-side `release.ps1 -Publish` route is also legacy until it has
+been migrated and verified to use this workflow. Re-clone after repository
+recreation rather than pushing an old clone. Routine updates do not require
+repository deletion, DNS changes, or changes to Pages settings.
