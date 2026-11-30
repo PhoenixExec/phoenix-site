@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- somehow palpatine has returned, again -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Phoenix</title>
+    <link rel="icon" type="image/png" href="phoenix.png?v=branding-2" />
+    <link rel="stylesheet" href="style.css?v=window-chrome-1" />
+    <link rel="stylesheet" href="accounts.css?v=window-chrome-1" />
+    <link rel="stylesheet" href="vendor/monaco/vs/editor/editor.main.css" />
+  <style>.window-controls{display:none}.titlebar-space{cursor:default}</style></head>
+  <body>
+    <div id="app">
+      <header class="titlebar" id="windowTitlebar">
+        <div class="brand">
+          <img class="brand-logo" draggable="false" src="phoenix.png?v=branding-2" alt="" /><strong>Phoenix</strong>
+        </div>
+        <nav class="top-navigation" aria-label="Main navigation">
+          <button id="showEditor" class="top-nav active" aria-current="page">Editor</button>
+          <button id="showAccounts" class="top-nav">Accounts</button>
+          <button id="showSettings" class="top-nav">Settings</button>
+        </nav>
+        <div class="titlebar-space" aria-label="Drag window"></div>
+        <div class="window-controls">
+          <button id="minimizeWindow" class="window-control" aria-label="Minimize" title="Minimize" data-icon="minimize"></button>
+          <button id="maximizeWindow" class="window-control" aria-label="Maximize" title="Maximize" data-icon="maximize"></button>
+          <button id="closeWindow" class="window-control close-window" aria-label="Close Phoenix" title="Close Phoenix" data-icon="close"></button>
+        </div>
+      </header>
+      <div id="notice" class="notice" role="status" hidden>
+        <span id="noticeText"></span
+        ><button
+          id="dismissNotice"
+          class="icon-button"
+          aria-label="Dismiss message"
+          data-icon="close"
+        ></button>
+      </div>
+      <div class="shell">
+        <nav class="activity" aria-label="Workspace navigation">
+          <button
+            id="showExplorer"
+            class="rail-button active"
+            title="Explorer (Ctrl+B)"
+            aria-label="Toggle explorer"
+            aria-pressed="true"
+            data-icon="files"
+          ></button>
+          <button
+            id="showSearch"
+            class="rail-button"
+            title="Find script (Ctrl+P)"
+            aria-label="Find script"
+            data-icon="search"
+          ></button>
+          <div class="rail-spacer"></div>
+          <button
+            id="toggleOutputRail"
+            class="rail-button"
+            title="Output (Ctrl+J)"
+            aria-label="Toggle output"
+            data-icon="terminal"
+          ></button>
+        </nav>
+        <aside class="explorer" id="explorer">
+          <div class="panel-heading">
+            <h2>Explorer</h2>
+            <button
+              class="icon-button"
+              id="newScript"
+              title="New script (Ctrl+N)"
+              aria-label="New script"
+              data-icon="plus"
+            ></button>
+          </div>
+          <div class="search-field">
+            <span data-icon="search"></span
+            ><input
+              id="scriptSearch"
+              type="search"
+              placeholder="Find a script…"
+              aria-label="Search saved scripts"
+              autocomplete="off"
+            />
+          </div>
+          <div class="tree-heading">
+            <span data-icon="chevron"></span> Scripts
+            <span id="scriptCount" class="count">0</span>
+          </div>
+          <div
+            id="scriptList"
+            class="script-list"
+            aria-label="Saved scripts"
+          ></div>
+          <div class="explorer-footer">
+            <span data-icon="folder"></span><span>Local workspace</span
+            ><button
+              id="openScript"
+              class="icon-button"
+              title="Import file (Ctrl+O)"
+              aria-label="Import file"
+              data-icon="open"
+            ></button>
+          </div>
+        </aside>
+        <div
+          id="explorerResize"
+          class="resize vertical"
+          role="separator"
+          aria-label="Explorer width"
+          aria-orientation="vertical"
+          tabindex="0"
+        ></div>
+        <main class="workspace">
+          <section
+            id="editorPage"
+            class="editor-page"
+            aria-label="Script editor"
+          >
+            <div class="tabstrip">
+              <div
+                id="documentTabs"
+                class="document-tabs"
+                role="tablist"
+                aria-label="Open scripts"
+              ></div>
+              <button
+                id="newTab"
+                class="icon-button"
+                title="New script"
+                aria-label="New tab"
+                data-icon="plus"
+              ></button>
+            </div>
+            <div id="monacoHost" class="editor-host">
+              <textarea
+                id="fallbackEditor"
+                spellcheck="false"
+                aria-label="Script contents"
+                placeholder="Write a script, or open one from your workspace."
+              ></textarea>
+            </div>
+            <div class="client-toolbar"><span class="client-toolbar-label">Client</span>
+        <div class="connection">
+          <span class="status-dot" id="connectionDot"></span
+          ><span id="clientLabel" class="connection-label">Checking</span
+          ><select id="clientSelect" aria-label="Roblox client">
+            <option value="">No clients found</option></select
+          ><button
+            class="icon-button"
+            id="rediscover"
+            title="Refresh connection"
+            aria-label="Refresh connection"
+            data-icon="refresh"
+          ></button
+          ><button id="inject" class="button attach">Attach</button>
+        </div>
+            </div>
+            <div class="editor-toolbar">
+              <div class="document-label">
+                <span data-icon="file"></span
+                ><span id="currentFile">Untitled</span>
+              </div>
+              <button id="saveScript" class="text-button" title="Save (Ctrl+S)">
+                <span data-icon="save"></span>Save
+              </button>
+              <button
+                id="saveAsScript"
+                class="text-button"
+                title="Save as (Ctrl+Shift+S)"
+              >
+                Save as
+              </button>
+              <div class="spacer"></div>
+              <span id="draftStatus" class="draft-status"
+                >Draft recovered locally</span
+              >
+              <button
+                id="execute"
+                class="button primary"
+                title="Run active script (F5)"
+              >
+                <span data-icon="run"></span>Run <kbd>F5</kbd>
+              </button>
+            </div>
+          </section>
+          <section
+            id="settingsPage"
+            class="settings-page"
+            aria-label="Settings"
+            hidden
+          ></section>
+          <div
+            id="outputResize"
+            class="resize horizontal"
+            role="separator"
+            aria-label="Output height"
+            aria-orientation="horizontal"
+            tabindex="0"
+          ></div>
+          <section id="outputPanel" class="output-panel" aria-label="Output">
+            <div class="output-toolbar">
+              <button
+                id="outputHeading"
+                class="output-title"
+                title="Collapse output"
+              >
+                Output <span id="outputCount" class="count">0</span
+                ><span id="errorCount" class="error-count" hidden></span>
+              </button>
+              <div class="spacer"></div>
+              <input
+                id="logSearch"
+                class="log-search"
+                type="search"
+                placeholder="Search output…"
+                aria-label="Search output"
+              /><select id="logLevel" aria-label="Filter output">
+                <option value="all">All messages</option>
+                <option value="error">Errors</option>
+                <option value="info">Info</option>
+                <option value="inject">Connection</option></select
+              ><label class="autoscroll" title="Follow new messages"
+                ><input id="autoscroll" type="checkbox" checked />Follow</label
+              ><button
+                id="copyLog"
+                class="icon-button"
+                title="Copy filtered output"
+                aria-label="Copy output"
+                data-icon="copy"
+              ></button
+              ><button
+                id="clearLog"
+                class="icon-button"
+                title="Clear output"
+                aria-label="Clear output"
+                data-icon="trash"
+              ></button
+              ><button
+                id="hideOutput"
+                class="icon-button"
+                title="Hide output"
+                aria-label="Hide output"
+                data-icon="close"
+              ></button>
+            </div>
+            <div id="log" class="log" role="log" aria-live="off"></div>
+            <div id="logSummary" class="log-summary"></div>
+          </section>
+        </main>
+      </div>
+      <footer>
+        <button id="connectionStatus" class="footer-connection">
+          <span class="status-dot"></span
+          ><span id="footStatus">Ready to write</span></button
+        ><span class="spacer"></span
+        ><button id="toggleOutputFooter">
+          Output <span id="unreadErrors"></span></button
+        ><span class="footer-divider"></span
+        ><span id="cursorPosition">Ln 1, Col 1</span
+        ><span class="footer-divider"></span><span>Lua / Luau</span>
+      </footer>
+    </div>
+    <dialog id="fileDialog">
+      <form id="fileForm">
+        <p class="eyebrow">Local workspace</p>
+        <h2 id="dialogTitle">Save script</h2>
+        <p id="dialogDescription" class="muted">
+          Choose a name for this script.
+        </p>
+        <label id="dialogInputLabel" class="field-label" for="dialogInput"
+          >File name</label
+        ><input id="dialogInput" autocomplete="off" spellcheck="false" />
+        <p id="dialogError" class="dialog-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="dialogCancel" type="button" class="button">Cancel</button
+          ><button id="dialogConfirm" type="submit" class="button primary">
+            Save
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <script src="demo.js"></script>
+    <script>
+      var require = { paths: { vs: new URL("vendor/monaco/vs", location.href).href } };
+    </script>
+    <script src="vendor/monaco/vs/loader.js"></script>
+    <script src="settings.js?v=branding-2"></script>
+    <script src="accounts.js?v=window-chrome-1"></script>
+    <script src="app.js?v=window-chrome-1"></script>
+  </body>
+</html>

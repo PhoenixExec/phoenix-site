@@ -1,0 +1,9 @@
+# the fish are not authorised to access this endpoint
+*.exe
+*.msi
+*.msix
+*.msixbundle
+*.dll
+*.zip
+*.7z
+/dist/
