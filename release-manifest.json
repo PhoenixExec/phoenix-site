@@ -1,40 +1,40 @@
 {
-  "sourceCommit": "5a7d280fbfbfc120c030a2406d6025669860ef7f",
+  "sourceCommit": "7f6f19629296f028a24c8897a38c75902988852e",
   "sourceRepository": "https://github.com/PhoenixExec/Phoenix",
-  "builtAtUtc": "2026-11-30T18:20:10.4998975Z",
+  "builtAtUtc": "2026-11-30T20:33:25.2985910Z",
   "configuration": "Release|x64",
-  "version": "2026.11.29.7",
-  "buildId": "b51b43c2f102",
+  "version": "2026.11.29.8",
+  "buildId": "6853182c4ac2",
   "injectorVersion": "2026.11.29.2",
   "installer": {
-    "bytes": 82109941,
-    "sha256": "6726345d45023490b350cab9a4c29d932f66f8f1e41bf4fd11d0d585c035971e",
-    "file": "phoenix-setup.exe"
+    "file": "phoenix-setup.exe",
+    "bytes": 82214042,
+    "sha256": "8c7e6e6538ec2c46c8ccf40ff5762f5794694b552468847fb189577d3f36b273"
   },
   "payload": {
     "phoenix.dll": {
-      "sha256": "1262dc61e46de0df07da9b2a87bb12582ec79b8ecf0a7ce199f000333279db50",
-      "bytes": 4968960
+      "bytes": 5023744,
+      "sha256": "ecf60db3487af6cf8e438ea27a99f4969d8a4512d1be7688137f8f09b90dc265"
     },
     "injector.exe": {
-      "sha256": "4e3ca17ced5cb64696eafcdd1c5f645ba0a094b29ddb2c525e37727bb649e629",
-      "bytes": 73216
+      "bytes": 73216,
+      "sha256": "4e3ca17ced5cb64696eafcdd1c5f645ba0a094b29ddb2c525e37727bb649e629"
     },
     "phoenix-frontend.exe": {
-      "sha256": "9e8d77cacb7d438737537c6d7920bc8675c589816130df31ef8d6d3a43c80d0f",
-      "bytes": 1459663
+      "bytes": 1447370,
+      "sha256": "b8be64cedd9aee9a62cee41e9da95ec57d21f3e51ffdcf1a3b71e6195644612f"
     },
     "WebView2Loader.dll": {
-      "sha256": "e2004ecd9ddebd1bb7edfff5fa62781fe037eca4282c2be3483dc6f78779899c",
-      "bytes": 165440
+      "bytes": 165440,
+      "sha256": "e2004ecd9ddebd1bb7edfff5fa62781fe037eca4282c2be3483dc6f78779899c"
     },
     "ui.zip": {
-      "sha256": "4bf85e1f60cd8d5ad6906507590647e0214097b305b02d834c4d151c85f2437d",
-      "bytes": 3250384
+      "bytes": 3250384,
+      "sha256": "739ae1789b82ca5aa983b622db3623ac380fa4d4cbcd0821c97f87d722e8bee8"
     },
     "Decompiler.exe": {
-      "sha256": "70d4d7f9bb1e47824d121c37482329566460c9026e49c9a3928f7b5b0c633520",
-      "bytes": 11642368
+      "bytes": 11641856,
+      "sha256": "d6b3fbdebd2107a1a725e2a34336f712151255aa84b380cfd915743ab5de4d02"
     }
   },
   "verification": "Package contents, release identity, installer integrity and rollback, shutdown fixtures, stack frame selection, stack compiler compatibility, preserved injector and build cache checks passed. Live attachment and sUNC were not tested.",
