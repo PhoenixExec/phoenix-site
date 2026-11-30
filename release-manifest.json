@@ -1,20 +1,20 @@
 {
-  "sourceCommit": "7f6f19629296f028a24c8897a38c75902988852e",
+  "sourceCommit": "a63b7b71d92e0d8e506e6e11e04e1ecba7fd9532",
   "sourceRepository": "https://github.com/PhoenixExec/Phoenix",
-  "builtAtUtc": "2026-11-30T20:33:25.2985910Z",
+  "builtAtUtc": "2026-11-30T20:48:26.3251607Z",
   "configuration": "Release|x64",
-  "version": "2026.11.29.8",
-  "buildId": "6853182c4ac2",
+  "version": "2026.11.29.9",
+  "buildId": "930f45e7bd66",
   "injectorVersion": "2026.11.29.2",
   "installer": {
-    "file": "phoenix-setup.exe",
-    "bytes": 82214042,
-    "sha256": "8c7e6e6538ec2c46c8ccf40ff5762f5794694b552468847fb189577d3f36b273"
+    "bytes": 82211332,
+    "sha256": "c7e613bdb35744fdd8336cc2c958b0026dbce245059c109459150a5df8f35aeb",
+    "file": "phoenix-setup.exe"
   },
   "payload": {
     "phoenix.dll": {
-      "bytes": 5023744,
-      "sha256": "ecf60db3487af6cf8e438ea27a99f4969d8a4512d1be7688137f8f09b90dc265"
+      "bytes": 5014528,
+      "sha256": "4b70b16556a20a15461f31e9b0ca213a2828e2952984d1a16bc9b0782c97d067"
     },
     "injector.exe": {
       "bytes": 73216,
@@ -22,7 +22,7 @@
     },
     "phoenix-frontend.exe": {
       "bytes": 1447370,
-      "sha256": "b8be64cedd9aee9a62cee41e9da95ec57d21f3e51ffdcf1a3b71e6195644612f"
+      "sha256": "765efa0b34049650442d2d38b8e82f4e5d767e41bb196e61d872898c69f23b7c"
     },
     "WebView2Loader.dll": {
       "bytes": 165440,
@@ -34,7 +34,7 @@
     },
     "Decompiler.exe": {
       "bytes": 11641856,
-      "sha256": "d6b3fbdebd2107a1a725e2a34336f712151255aa84b380cfd915743ab5de4d02"
+      "sha256": "8e6729253bdfa956711bb6582c84531aee2185b0a6d7cb688e4eca08ca65468e"
     }
   },
   "verification": "Package contents, release identity, installer integrity and rollback, shutdown fixtures, stack frame selection, stack compiler compatibility, preserved injector and build cache checks passed. Live attachment and sUNC were not tested.",
